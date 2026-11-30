@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Academic Deadline Calendar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #f5f3ff);
+            color: #1e293b;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .box {
+            background: white;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px #b8c7df;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        p {
+            color: #64748b;
+        }
+
+        input, select, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input, select {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        li {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 7px;
+            list-style: none;
+        }
+
+        li button {
+            width: auto;
+            padding: 7px 12px;
+            margin-left: 10px;
+            background: #dc2626;
+        }
+
+        li button:hover {
+            background: #991b1b;
+        }
+
+        ul {
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Academic Deadline Calendar</h2>
+        <p>Keep your courses and academic deadlines organised in one place.</p>
+
+        <input type="text" id="task" placeholder="Enter assignment or deadline name">
+
+        <input type="text" id="course" placeholder="Enter course name (e.g. CSE111)">
+
+        <select id="type">
+            <option value="">Select assignment type</option>
+            <option>Assignment</option>
+            <option>Quiz</option>
+            <option>Class Test</option>
+            <option>Project</option>
+            <option>Lab Work</option>
+            <option>Exam</option>
+        </select>
+
+        <input type="date" id="date">
+
+        <button onclick="addDeadline()">Add Deadline</button>
+    </div>
+
+    <div class="box">
+        <h2>My Deadlines</h2>
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+        function addDeadline() {
+            let task = document.getElementById("task").value;
+            let course = document.getElementById("course").value;
+            let type = document.getElementById("type").value;
+            let date = document.getElementById("date").value;
+
+            if (task == "" || course == "" || type == "" || date == "") {
+                alert("Please fill all details");
+                return;
+            }
+
+            let item = document.createElement("li");
+            item.innerHTML = "<b>" + task + "</b><br>" +
+                             "Course: " + course + "<br>" +
+                             "Type: " + type + "<br>" +
+                             "Date: " + date;
+
+            let btn = document.createElement("button");
+            btn.innerText = "Delete";
+
+            btn.onclick = function() {
+                item.remove();
+            };
+
+            item.appendChild(btn);
+            document.getElementById("list").appendChild(item);
+
+            document.getElementById("task").value = "";
+            document.getElementById("course").value = "";
+            document.getElementById("type").value = "";
+            document.getElementById("date").value = "";
+        }
+    </script>
+
+</body>
+</html>
